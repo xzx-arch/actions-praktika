@@ -1,0 +1,16 @@
+on: push
+
+jobs:
+  testai:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 1
+  surinkimas:
+    runs-on: ubuntu-latest
+    needs: testai
+    steps:
+  diegimas:
+    runs-on: ubuntu-latest
+    needs: surinkimas
+    steps:
+
