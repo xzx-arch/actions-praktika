@@ -15,6 +15,7 @@ jobs:
     steps:
       - run: echo "Task 3"
   diegimas:
+    needs: "Task 1" "Task 2"
     runs-on: ubuntu-latest
     steps:
       - run: echo "idiegta"
