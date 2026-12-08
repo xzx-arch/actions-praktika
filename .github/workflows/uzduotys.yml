@@ -17,5 +17,5 @@ jobs:
   diegimas:
     runs-on: ubuntu-latest
     steps:
-      - run echo "idiegta"
+      - run: echo "idiegta"
 
