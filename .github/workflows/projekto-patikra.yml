@@ -1,13 +1,9 @@
 on: push
 
 jobs:
-
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Parsisiusti repo
       - uses: actions/checkout@v4
-      
-      - name: Paleisti projekto testa
       - run: bash projekto-patikra-testas.sh
       working-directory: failai
