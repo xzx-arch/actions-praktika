@@ -6,4 +6,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash projekto-patikra-testas.sh
-      working-directory: failai
+        working-directory: failai
