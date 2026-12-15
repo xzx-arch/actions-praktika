@@ -1,0 +1,15 @@
+name: Vaisiu testas
+
+on:
+  push:
+
+    jobs:
+      test:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Daryti testa
+            uses: actions/checkout@v4
+
+          - name: Paleisti testa
+            run: bash failai/vaisiai/vaisiai-testas.sh 
+
