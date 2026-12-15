@@ -1,7 +1,6 @@
 name: Vaisiu testas
 
 on:
-  push:
   pull_request:
 
 jobs:
