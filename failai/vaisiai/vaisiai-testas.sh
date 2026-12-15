@@ -11,13 +11,32 @@ if [ "$OUT" == $'Pasirinktas vaisius: Obuolys\nPasirinktas vaisius: Burokas' ] &
   echo "✅ Du vaisiai"
   PASS=$((PASS + 1))
   echo "Kodas: $PASS / $((PASS + FAIL))"
-  exit 0
 
 else
   echo "❌ Du vaisiai (kodas $KODAS): $OUT"
   FAIL=$((FAIL + 1))
   echo "Kodas: $PASS / $((PASS + FAIL))"
-  exit 1
 
 fi
 
+OUT=$("$S" Obuolys)
+KODAS=$?
+
+if [ "$OUT" == $"Pasirinktas vaisius: Obuolys" ] && [ "$KODAS" -eq 0 ]; then
+	echo "Obuolio testas pavyko"
+	PASS=$((PASS + 1))
+	echo "Kodas: $PASS / $((PASS + FAIL))"
+else 
+	echo "Obuolio testas nepavyko"
+	FAIL=$((FAIL + 1))
+  	echo "Kodas: $PASS / $((PASS + FAIL))"
+fi
+
+
+if (( "$PASS"==$((PASS + FAIL)) )); then
+	echo "Patikra pavyko!"
+	exit 0
+else
+	echo "Patikra nepavyko"
+	exit 1
+fi
