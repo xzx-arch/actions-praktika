@@ -2,14 +2,16 @@ name: Vaisiu testas
 
 on:
   push:
+  pull_request:
 
-    jobs:
-      test:
-        runs-on: ubuntu-latest
-        steps:
-          - name: Daryti testa
-            uses: actions/checkout@v4
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Daryti testa
+        uses: actions/checkout@v4
 
-          - name: Paleisti testa
-            run: bash failai/vaisiai/vaisiai-testas.sh 
+      - name: Paleisti testa
+        run: bash failai/vaisiai/vaisiai-testas.sh 
 
