@@ -8,10 +8,14 @@ jobs:
   test:
     runs-on: ubuntu-latest
     
+    defaults:
+      run:
+        working-directory: failai/vaisiai
+
     steps:
       - name: Daryti testa
         uses: actions/checkout@v4
 
       - name: Paleisti testa
-        run: bash failai/vaisiai/vaisiai-testas.sh 
+        run: bash vaisiai-testas.sh 
 
