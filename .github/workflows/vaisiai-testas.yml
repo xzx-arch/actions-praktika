@@ -1,0 +1,20 @@
+name: Vaisiu testas
+
+on:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    defaults:
+      run:
+        working-directory: failai/vaisiai
+
+    steps:
+      - name: Daryti testa
+        uses: actions/checkout@v4
+
+      - name: Paleisti testa
+        run: bash vaisiai-testas.sh 
+
